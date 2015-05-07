@@ -14,7 +14,36 @@
 * for one-inflated distributions,  append the letter (d, p, q, r) + oi + distr name in lower case
     * `doi<origdistr>()` for example `doiunif()`
 
-## mimic R functions
+
+## How to choose between R and C++
+* for the MBBEFD distribution, do both R or C
+    * first parametrization  : `dmbbefdR()`, `dmbbefdC()`
+    * second parametrization : `dMBBEFDR()`, `dMBBEFDC()`
+    * for user
+* for one-inflated distributions, always use R
+
+## Name for the exposure curve function 
+* for the MBBEFD distribution
+    * first parametrization  : `ecmbbefd()`
+    * second parametrization : `ecMBBEFD()`
+* for base R distributions, 
+    * `ec<origdistr>()` for example `ecunif()`
+* for one-inflated distributions, 
+    * `ecoi<origdistr>()` for example `ecoiunif()`
+
+## Name for the moment and total loss functions 
+* for the MBBEFD distribution
+    * first parametrization  : `mmbbefd()` and `tlmbbefd()`
+    * second parametrization : `mMBBEFD()` and `tlMBBEFD()`
+* for base R distributions, 
+    * moments are already implemented in actuar
+    * `tl<origdistr>()` for example `tlunif()`
+* for one-inflated distributions, 
+    * `moi<origdistr>()` for example `moiunif()`
+    * `tloi<origdistr>()` for example `tloiunif()`
+
+
+## Mimic R functions
 * arguments
     * `log` for `dfunc`
     * `log.p` for `pfunc` and `qfunc`
@@ -22,5 +51,5 @@
 * NaN values
     * inconsistent probability `p<0` or `p>1`
     * invalid parameter
-* recycling arguments
-
+* recycling arguments : The numerical arguments other than `n` are recycled to the length of the result. Only the first elements of the logical arguments are used.
+* manual page : should take the R base template
