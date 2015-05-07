@@ -19,7 +19,8 @@
 * for the MBBEFD distribution, do both R or C
     * first parametrization  : `dmbbefdR()`, `dmbbefdC()`
     * second parametrization : `dMBBEFDR()`, `dMBBEFDC()`
-    * for user
+    * for random generation (r), use C++
+    * otherwise (d, p, q) use R
 * for one-inflated distributions, always use R
 
 ## Name for the exposure curve function 
@@ -53,3 +54,6 @@
     * invalid parameter
 * recycling arguments : The numerical arguments other than `n` are recycled to the length of the result. Only the first elements of the logical arguments are used.
 * manual page : should take the R base template
+
+## Unit testing
+* do as much as possible unit testing.
